@@ -1,0 +1,53 @@
+
+<!-- テーブル表示 -->
+<table class="table table-bordered table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>名前</th>
+      <th>Email</th>
+      <th>詳細</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let customer of customers | paginate: { itemsPerPage: 5, currentPage: page }">
+      <td>{{ customer.id }}</td>
+      <td>{{ customer.name }}</td>
+      <td>{{ customer.email }}</td>
+      <td>
+        <a [routerLink]="['/customer/customer-detail', customer.id]" class="btn btn-sm btn-primary">詳細</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<nav>
+  <ul class="pagination">
+    <!-- 最初 -->
+    <li class="page-item" [class.disabled]="page === 1">
+      <button class="page-link" (click)="page = 1">最初</button>
+    </li>
+
+    <!-- 前へ -->
+    <li class="page-item" [class.disabled]="page === 1">
+      <button class="page-link" (click)="page = page - 1">前へ</button>
+    </li>
+
+    <!-- ngx-pagination コンポーネント -->
+    <li class="page-item" *ngFor="let p of [].constructor(pageCount); let i = index"
+        [class.active]="page === i + 1">
+      <button class="page-link" (click)="page = i + 1">{{ i + 1 }}</button>
+    </li>
+
+    <!-- 次へ -->
+    <li class="page-item" [class.disabled]="page === pageCount">
+      <button class="page-link" (click)="page = page + 1">次へ</button>
+    </li>
+
+    <!-- 最後 -->
+    <li class="page-item" [class.disabled]="page === pageCount">
+      <button class="page-link" (click)="page = pageCount">最後</button>
+    </li>
+  </ul>
+</nav>
+
